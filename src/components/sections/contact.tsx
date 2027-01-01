@@ -5,7 +5,7 @@ const socials = [
   { label: "LinkedIn", href: site.links.linkedin },
   { label: "GitHub", href: site.links.github },
   { label: "Instagram", href: site.links.instagram },
-];
+].flatMap((s) => (s.href ? [{ label: s.label, href: s.href }] : []));
 
 export function Contact() {
   return (

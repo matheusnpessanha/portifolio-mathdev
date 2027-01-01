@@ -21,9 +21,11 @@ export function Projects() {
                 <Tag key={t}>{t}</Tag>
               ))}
             </div>
-            <a href={p.link.href} className="text-[15px] font-semibold">
-              {p.link.label} →
-            </a>
+            {p.link && (
+              <a href={p.link.href} className="text-[15px] font-semibold">
+                {p.link.label} →
+              </a>
+            )}
           </Card>
         ))}
       </div>

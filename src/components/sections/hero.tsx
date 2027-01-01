@@ -1,3 +1,5 @@
+import Image from "next/image";
+import photo from "@/assets/matheus-pessanha.jpg";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowIcon, DownloadIcon } from "@/components/ui/icons";
@@ -24,17 +26,23 @@ export function Hero() {
           <ButtonLink href="#projetos">
             Ver projetos <ArrowIcon />
           </ButtonLink>
-          <ButtonLink href={site.links.resume} variant="outline">
-            <DownloadIcon /> Baixar currículo
-          </ButtonLink>
+          {site.links.resume && (
+            <ButtonLink href={site.links.resume} variant="outline" download>
+              <DownloadIcon /> Baixar currículo
+            </ButtonLink>
+          )}
         </div>
       </div>
 
       <div className="flex flex-[1_1_340px] flex-col gap-4">
-        {/* Troque por <Image src="/foto.jpg" ... /> quando tiver a foto em /public. */}
-        <div className="flex aspect-square w-full items-center justify-center rounded-3xl border border-border-strong bg-surface-2 text-sm text-muted">
-          Sua foto
-        </div>
+        <Image
+          src={photo}
+          alt={`Foto de ${site.name}`}
+          preload
+          placeholder="blur"
+          sizes="(min-width: 1024px) 400px, 100vw"
+          className="aspect-square w-full rounded-3xl border border-border-strong object-cover"
+        />
         <div className="rounded-2xl border border-border bg-surface px-[18px] py-4 font-mono text-[13px] leading-[1.7] text-muted">
           <div>
             <span className="text-accent">$</span> whoami
