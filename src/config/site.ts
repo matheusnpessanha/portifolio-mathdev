@@ -15,7 +15,7 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/matheus-nascimento-pessanha" as Link,
     github: "https://github.com/matheusnpessanha" as Link,
     instagram: null as Link,
-    resume: null as Link, // ex.: "/curriculo-matheus-pessanha.pdf" dentro de /public
+    resume: "/curriculo-matheus-pessanha.pdf" as Link, // arquivo em /public
   },
   // Destino do botão "Para o seu negócio". Trocar por "/servicos" quando a página existir.
   businessHref: "/#contato",
