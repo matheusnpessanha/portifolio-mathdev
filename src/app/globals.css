@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/*
+ * Tokens do design aprovado (mathpessa.dev).
+ * Use pelas classes do Tailwind: bg-bg, bg-surface, text-ink, text-muted, text-accent...
+ */
+@theme {
+  /* Fundos */
+  --color-bg: #050e24;
+  --color-surface: #0a1a3e;
+  --color-surface-2: #0d2250;
+  --color-chip: #0f2550;
+  --color-cta: #082575;
+
+  /* Bordas */
+  --color-line: #13254d;
+  --color-border: #1a2d5c;
+  --color-border-strong: #1d3a74;
+  --color-border-hover: #2a4278;
+  --color-cta-border: #1e3f96;
+
+  /* Texto */
+  --color-ink: #f2f6fd;
+  --color-text: #e6ecf8;
+  --color-body: #c3cee6;
+  --color-muted: #9fb0d0;
+  --color-faint: #6f82aa;
+  --color-chip-text: #bfe9f0;
+
+  /* Destaque (ciano) */
+  --color-accent: #22b8cf;
+  --color-accent-light: #7fe0ee;
+  --color-accent-soft: #9fe7f2;
+
+  /* Status */
+  --color-ok: #3ddc97;
+  --color-ok-text: #8ff0c4;
+  --color-ok-bg: #0b2e2a;
+  --color-ok-border: #1a5a4c;
+  --color-wip-text: #ffd48a;
+  --color-wip-bg: #33260a;
+  --color-wip-border: #5e4714;
+
+  /* Fontes (variáveis criadas pelo next/font em layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+  }
+
+  a {
+    @apply text-accent transition-colors hover:text-accent-light;
+  }
+
+  ::selection {
+    @apply bg-accent text-bg;
+  }
+}
