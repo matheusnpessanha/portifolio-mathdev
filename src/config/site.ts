@@ -1,4 +1,7 @@
-// Dados centrais do site. Troque os "#" pelos seus links reais.
+// Dados centrais do site.
+// Link ainda sem endereço fica null: o botão correspondente não aparece no site.
+type Link = string | null;
+
 export const site = {
   name: "Matheus Pessanha",
   domain: "mathpessa.dev",
@@ -6,14 +9,16 @@ export const site = {
   description:
     "Desenvolvedor full-stack. Construo sistemas de ponta a ponta: API, banco de dados, front-end e a infraestrutura que mantém tudo no ar.",
   location: "Recife, PE",
-  year: 2026, // fixo: o site é estático; atualize ao virar o ano
+  year: 2027, // fixo: o site é estático; atualize ao virar o ano
   email: "contato.mathpessadev@gmail.com",
   links: {
-    linkedin: "#",
-    github: "#",
-    instagram: "#",
-    resume: "#", // ex.: "/curriculo-matheus-pessanha.pdf" dentro de /public
+    linkedin: "https://www.linkedin.com/in/matheus-nascimento-pessanha" as Link,
+    github: "https://github.com/matheusnpessanha" as Link,
+    instagram: null as Link,
+    resume: null as Link, // ex.: "/curriculo-matheus-pessanha.pdf" dentro de /public
   },
+  // Destino do botão "Para o seu negócio". Trocar por "/servicos" quando a página existir.
+  businessHref: "/#contato",
   nav: [
     { href: "/#projetos", label: "Projetos" },
     { href: "/#lab", label: "Lab" },

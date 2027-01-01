@@ -1,6 +1,6 @@
 // Conteúdo da página inicial. Ficar separado dos componentes facilita
 // a versão em inglês depois (fase 2, next-intl).
-// Textos entre [COLCHETES] ainda precisam ser preenchidos.
+// Projeto sem endereço fica sem `link`: o card aparece, sem o "Ver projeto".
 
 export type Status = "ok" | "wip";
 
@@ -9,7 +9,7 @@ export type Project = {
   status: { label: string; variant: Status };
   description: string;
   tags: string[];
-  link: { href: string; label: string };
+  link?: { href: string; label: string };
 };
 
 export const projects: Project[] = [
@@ -19,7 +19,6 @@ export const projects: Project[] = [
     description:
       "SaaS para empresas de limpeza organizarem equipes, serviços e clientes. Monorepo com autenticação JWT (access + refresh) e controle de acesso por papel.",
     tags: ["NestJS", "Prisma", "PostgreSQL", "Docker"],
-    link: { href: "#", label: "Ver arquitetura" },
   },
   {
     name: "Cofri$",
@@ -27,7 +26,6 @@ export const projects: Project[] = [
     description:
       "App de finanças pessoais que nasceu da minha própria planilha. Destaque: importação flexível de planilhas, porque cada pessoa organiza os gastos de um jeito.",
     tags: ["React", "Supabase", "Prototipado com IA"],
-    link: { href: "#", label: "Ver projeto" },
   },
   {
     name: "Automação para pesquisa",
@@ -35,7 +33,6 @@ export const projects: Project[] = [
     description:
       "Planilhas que se montam sozinhas para a revisão de artigos científicos: modelos de extração prontos e geração automática de abas.",
     tags: ["Google Apps Script", "JavaScript"],
-    link: { href: "#", label: "Ver projeto" },
   },
 ];
 
@@ -71,13 +68,29 @@ export const stack = [
 
 export const experience = [
   {
-    period: "[INÍCIO] — atual",
+    period: "jun 2024 — atual",
+    title: "Desenvolvedor full-stack · Autônomo",
+    description:
+      "Projetos freelance em Recife: APIs, sistemas web e automações com Python e TypeScript, do banco de dados à infraestrutura na AWS.",
+  },
+  {
+    period: "Em andamento",
     title: "Desenvolvedor back-end · CleaningOps",
     description: "Projeto próprio em parceria. Arquitetura da API, autenticação e controle de acesso.",
+  },
+  {
+    period: "jun 2022 — mar 2023",
+    title: "Auxiliar jurídico · Martorelli Advogados",
+    description:
+      "Controle de prazos processuais, audiências e documentos, e acompanhamento de processos em sistemas eletrônicos.",
   },
 ];
 
 export const education = [
-  { period: "[ANO]", title: "Análise e Desenvolvimento de Sistemas", place: "[INSTITUIÇÃO]" },
-  { period: "[ANO]", title: "Direito", place: "[INSTITUIÇÃO]" },
+  {
+    period: "mar 2023 — abr 2025",
+    title: "Análise e Desenvolvimento de Sistemas",
+    place: "UNINASSAU · Tecnólogo · Recife, PE",
+  },
+  { period: "fev 2015 — out 2020", title: "Direito", place: "FOCCA · Bacharelado · Olinda, PE" },
 ];
