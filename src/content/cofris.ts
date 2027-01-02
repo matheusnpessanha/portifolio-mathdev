@@ -27,6 +27,6 @@ export const cofris = {
     { title: "Supabase", text: "Banco de dados relacional, em PostgreSQL." },
     { title: "Prototipado com IA", text: "Usei IA para chegar rápido a uma primeira versão que dá para abrir e testar." },
   ],
-  next: "Integração com IA, em andamento.",
+  next: "Em andamento: uma assistente com IA que vai analisar os gastos, mostrar como foi o período e apontar onde dá para economizar.",
   tags: ["React", "TypeScript", "Supabase", "Prototipado com IA"],
 };
