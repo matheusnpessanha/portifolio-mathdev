@@ -5,6 +5,7 @@ import { ServicesHeading } from "@/components/services/services-heading";
 import { BagIcon, BoltIcon, CalendarIcon, ClientIcon, CodeIcon, GlobeIcon } from "@/components/ui/icons";
 import { Section } from "@/components/ui/section";
 import { site } from "@/config/site";
+import { content } from "@/content";
 import {
   audiences,
   pricing,
@@ -26,8 +27,8 @@ export const metadata: Metadata = {
     url: "/servicos",
     title: servicesSeo.title,
     description: servicesSeo.description,
-    // Um openGraph próprio não herda a imagem de src/app/opengraph-image.jpg.
-    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: site.seo.title }],
+    // Um openGraph próprio substitui o do layout, por isso a imagem é repetida.
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: content.pt.ui.seo.title }],
   },
 };
 
@@ -182,7 +183,7 @@ export default function ServicesPage() {
               </a>
             </p>
             <p className="text-sm text-cta-text">
-              {site.name} · {site.location} · atendo todo o Brasil
+              {site.name} · Recife, PE · atendo todo o Brasil
             </p>
           </div>
         </Section>

@@ -1,7 +1,7 @@
+import { routes } from "@/config/i18n";
 import { cofris } from "./cofris";
 
-// Conteúdo da página inicial. Ficar separado dos componentes facilita
-// a versão em inglês depois (fase 2, next-intl).
+// Conteúdo da página inicial. A versão em inglês fica em ../en/home.ts: mudou aqui, mude lá.
 // Projeto sem endereço fica sem `page` e sem `link`: o card aparece, sem botões.
 
 export type Status = "ok" | "wip";
@@ -26,7 +26,7 @@ export const featuredProject = {
     "Plataforma de gestão condominial usada por um grupo responsável por 17 condomínios: inspeções, ocorrências com histórico, pendências automáticas e usuários com permissões.",
   role: "Meu papel: todo o back-end, parte do front-end, deploy blue/green e infraestrutura na AWS como código.",
   tags: ["Python", "Django", "Next.js", "PostgreSQL", "AWS", "Docker", "OpenTofu"],
-  href: "/projetos/sollar",
+  href: routes.sollar.pt,
 };
 
 export const projects: Project[] = [
@@ -45,8 +45,8 @@ export const projects: Project[] = [
     description:
       "App de finanças pessoais que nasceu da minha própria planilha. Destaque: importação flexível de planilhas, porque cada pessoa organiza os gastos de um jeito.",
     tags: ["React", "Supabase", "Prototipado com IA"],
-    page: "/projetos/cofris",
-    link: { href: cofris.appUrl, label: "Abrir o app" },
+    page: routes.cofris.pt,
+    link: { href: cofris.appUrl, label: cofris.openApp },
   },
   {
     name: "Automação para pesquisa",
@@ -57,7 +57,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const labIntro =
+export const labIntro: string =
   "Produtos para nichos que ainda dependem de caderno e WhatsApp. Acompanhe a evolução de cada um.";
 
 export const experiments = [

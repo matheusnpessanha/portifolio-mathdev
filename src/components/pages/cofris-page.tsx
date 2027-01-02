@@ -1,39 +1,23 @@
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import appHome from "@/assets/cofris-inicio.png";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/icons";
 import { Tag } from "@/components/ui/tag";
-import { site } from "@/config/site";
-import { cofris as c } from "@/content/cofris";
+import type { Locale } from "@/config/i18n";
+import { content } from "@/content";
 
-const title = "SaaS Cofri$";
-
-export const metadata: Metadata = {
-  title,
-  description: c.summary,
-  alternates: { canonical: "/projetos/cofris" },
-  // Definir openGraph aqui substitui o do layout, por isso a imagem é repetida.
-  openGraph: {
-    type: "article",
-    locale: "pt_BR",
-    siteName: site.name,
-    title,
-    description: c.summary,
-    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
-  },
-};
-
-function Eyebrow({ children }: { children: string }) {
+function Eyebrow({ children }: { children: ReactNode }) {
   return <h2 className="font-mono text-[13px] tracking-[0.08em] text-accent uppercase">{children}</h2>;
 }
 
-export default function CofrisPage() {
+export function CofrisPage({ lang }: { lang: Locale }) {
+  const { ui, cofris: c } = content[lang];
   return (
     <article className="mx-auto flex w-full max-w-[1040px] flex-col gap-14 px-5 pt-10 pb-24 sm:px-8 sm:pt-12">
-      <Link href="/#projetos" className="inline-flex items-center gap-2 self-start text-[15px] text-body hover:text-ink">
-        <span aria-hidden>←</span> Voltar aos projetos
+      <Link href={ui.header.nav[0].href} className="inline-flex items-center gap-2 self-start text-[15px] text-body hover:text-ink">
+        <span aria-hidden>←</span> {ui.projects.back}
       </Link>
 
       <header className="-mt-4 flex flex-col gap-5">
@@ -41,14 +25,14 @@ export default function CofrisPage() {
         <h1 className="font-display text-[44px] leading-[1.05] font-bold text-ink sm:text-[60px]">{c.title}</h1>
         <p className="max-w-[760px] text-lg leading-normal text-body sm:text-[22px]">{c.summary}</p>
         <ButtonLink href={c.appUrl} target="_blank" rel="noopener noreferrer" className="self-start">
-          Abrir o app <ArrowIcon />
+          {c.openApp} <ArrowIcon />
         </ButtonLink>
         <p className="text-sm text-muted">{c.appNote}</p>
       </header>
 
       <Image
         src={appHome}
-        alt="Página inicial do Cofri$, com o título Suas finanças, do seu jeito"
+        alt={c.imageAlt}
         sizes="(min-width: 1040px) 976px, 100vw"
         className="h-auto w-full rounded-[18px] border border-border"
         preload
@@ -65,17 +49,17 @@ export default function CofrisPage() {
 
       <section className="flex flex-wrap gap-10">
         <div className="flex flex-[1_1_400px] flex-col gap-3.5">
-          <Eyebrow>01 · O problema</Eyebrow>
+          <Eyebrow>01 · {c.headings.problem}</Eyebrow>
           <p className="text-[17px] leading-[1.7] text-body">{c.problem}</p>
         </div>
         <div className="flex flex-[1_1_400px] flex-col gap-3.5">
-          <Eyebrow>02 · A solução</Eyebrow>
+          <Eyebrow>02 · {c.headings.solution}</Eyebrow>
           <p className="text-[17px] leading-[1.7] text-body">{c.solution}</p>
         </div>
       </section>
 
       <section className="flex flex-col gap-6">
-        <Eyebrow>03 · O que o app faz</Eyebrow>
+        <Eyebrow>03 · {c.headings.features}</Eyebrow>
         <div className="grid gap-5 sm:grid-cols-2">
           {c.features.map((f) => (
             <div key={f.title} className="flex flex-col gap-2.5 rounded-[14px] border border-border bg-surface p-6">
@@ -87,7 +71,7 @@ export default function CofrisPage() {
       </section>
 
       <section className="flex flex-col gap-6">
-        <Eyebrow>04 · Como é feito</Eyebrow>
+        <Eyebrow>04 · {c.headings.stack}</Eyebrow>
         <div className="grid gap-5 md:grid-cols-3">
           {c.stack.map((s) => (
             <div key={s.title} className="flex flex-col gap-2.5 rounded-[14px] border border-border bg-surface p-6">
@@ -99,7 +83,7 @@ export default function CofrisPage() {
       </section>
 
       <section className="flex flex-col gap-6">
-        <Eyebrow>05 · Próximo passo, planejado</Eyebrow>
+        <Eyebrow>05 · {c.headings.next}</Eyebrow>
         <p className="rounded-[18px] border border-cta-border bg-cta p-6 font-display text-[22px] leading-snug text-white sm:p-8 sm:text-[26px]">
           {c.next.summary}
         </p>

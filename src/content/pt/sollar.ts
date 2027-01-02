@@ -2,6 +2,8 @@
 // domínios internos nem nomes de repositório.
 
 export const sollar = {
+  seoTitle: "Projeto Sollar Gestão",
+  eyebrow: "Projeto",
   title: "Sollar Gestão",
   summary:
     "Como tirei a gestão de 17 condomínios de planilhas e mensagens soltas e coloquei tudo em uma plataforma com histórico, prazos e permissões.",
@@ -10,6 +12,13 @@ export const sollar = {
     { label: "Cliente", value: "Grupo com 17 condomínios" },
     { label: "Status", value: "Em produção", highlight: true },
   ],
+  headings: {
+    problem: "O problema",
+    solution: "A solução",
+    architecture: { eyebrow: "Arquitetura", title: "Do navegador ao banco de dados" },
+    decisions: { eyebrow: "Decisões técnicas", title: "Por que fiz assim" },
+    result: "Resultado",
+  },
   problem:
     "As inspeções e ocorrências dos condomínios ficavam espalhadas. Não havia histórico do que foi feito em cada equipamento, nem como saber quais serviços estavam atrasados.",
   solution:

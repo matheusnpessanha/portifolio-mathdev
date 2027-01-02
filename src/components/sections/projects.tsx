@@ -5,12 +5,15 @@ import { ArrowIcon } from "@/components/ui/icons";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Tag } from "@/components/ui/tag";
-import { featuredProject as f, projects } from "@/content/home";
+import type { Locale } from "@/config/i18n";
+import { content } from "@/content";
 
-export function Projects() {
+export function Projects({ lang }: { lang: Locale }) {
+  const { ui, home } = content[lang];
+  const f = home.featuredProject;
   return (
-    <Section id="projetos" className="flex flex-col gap-8">
-      <SectionHeading index="01" eyebrow="Projetos" title="O que eu construí" />
+    <Section id={ui.ids.projects} className="flex flex-col gap-8">
+      <SectionHeading index="01" {...ui.sections.projects} />
 
       <Card className="flex flex-wrap gap-x-14 gap-y-6 p-6 sm:p-10">
         <div className="flex flex-[1_1_440px] flex-col gap-[18px]">
@@ -32,13 +35,13 @@ export function Projects() {
             ))}
           </div>
           <Link href={f.href} className="inline-flex items-center gap-2 self-start font-semibold">
-            Ver projeto <ArrowIcon />
+            {ui.projects.view} <ArrowIcon />
           </Link>
         </div>
       </Card>
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6">
-        {projects.map((p) => (
+        {home.projects.map((p) => (
           <Card key={p.name} className="flex flex-col gap-3.5 p-7">
             <div className="flex flex-wrap gap-2">
               <Badge variant={p.status.variant}>{p.status.label}</Badge>
@@ -54,8 +57,8 @@ export function Projects() {
             {(p.page || p.link) && (
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold">
                 {p.page && (
-                  <Link href={p.page} aria-label={`Ver projeto ${p.name}`}>
-                    Ver projeto →
+                  <Link href={p.page} aria-label={`${ui.projects.view} ${p.name}`}>
+                    {ui.projects.view} →
                   </Link>
                 )}
                 {p.link && (

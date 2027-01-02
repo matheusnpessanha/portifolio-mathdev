@@ -1,16 +1,26 @@
 // Página do SaaS Cofri$. Só entra aqui o que dá para confirmar no app ou com o Matheus.
 
 export const cofris = {
+  seoTitle: "SaaS Cofri$",
   title: "Cofri$",
   summary:
     "App de finanças pessoais que nasceu da minha própria planilha: transações, cartões e categorias em um só lugar, com importação da planilha que a pessoa já usa.",
   appUrl: "https://cofris-finance.lovable.app",
+  openApp: "Abrir o app",
   appNote: "A página inicial é aberta. Para usar o app, é preciso criar uma conta gratuita.",
+  imageAlt: "Página inicial do Cofri$, com o título Suas finanças, do seu jeito",
   facts: [
     { label: "Tipo", value: "SaaS próprio" },
     { label: "Papel", value: "Criador e desenvolvedor" },
     { label: "Status", value: "Em desenvolvimento", highlight: true },
   ],
+  headings: {
+    problem: "O problema",
+    solution: "A solução",
+    features: "O que o app faz",
+    stack: "Como é feito",
+    next: "Próximo passo, planejado",
+  },
   problem:
     "O Cofri$ começou na planilha em que eu controlava meus gastos. Para servir a outras pessoas, havia um obstáculo: cada uma organiza os gastos de um jeito.",
   solution:

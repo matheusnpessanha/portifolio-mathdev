@@ -1,46 +1,30 @@
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Tag } from "@/components/ui/tag";
-import { site } from "@/config/site";
-import { sollar as s } from "@/content/sollar";
+import type { Locale } from "@/config/i18n";
+import { content } from "@/content";
 
-export const metadata: Metadata = {
-  title: "Projeto Sollar Gestão",
-  description: s.summary,
-  alternates: { canonical: "/projetos/sollar" },
-  // Definir openGraph aqui substitui o do layout, por isso a imagem é repetida.
-  openGraph: {
-    type: "article",
-    locale: "pt_BR",
-    siteName: site.name,
-    title: "Projeto Sollar Gestão",
-    description: s.summary,
-    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
-  },
-  // Fora do Google até o cliente autorizar a publicação.
-  robots: { index: false, follow: false },
-};
-
-function Eyebrow({ children }: { children: string }) {
+function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="font-mono text-[13px] tracking-[0.08em] text-accent uppercase">{children}</p>;
 }
 
-function H2({ children }: { children: string }) {
+function H2({ children }: { children: ReactNode }) {
   return <h2 className="mt-2 font-display text-[28px] leading-tight font-semibold text-ink sm:text-[32px]">{children}</h2>;
 }
 
-export default function SollarProject() {
+export function SollarPage({ lang }: { lang: Locale }) {
+  const { ui, sollar: s } = content[lang];
   return (
     <article className="mx-auto flex w-full max-w-[1040px] flex-col gap-14 px-5 pt-10 pb-24 sm:px-8 sm:pt-12">
-      <Link href="/#projetos" className="inline-flex items-center gap-2 self-start text-[15px] text-body hover:text-ink">
+      <Link href={ui.header.nav[0].href} className="inline-flex items-center gap-2 self-start text-[15px] text-body hover:text-ink">
         <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
-        Voltar aos projetos
+        {ui.projects.back}
       </Link>
 
       <header className="-mt-4 flex flex-col gap-5">
-        <Eyebrow>Projeto</Eyebrow>
+        <Eyebrow>{s.eyebrow}</Eyebrow>
         <h1 className="font-display text-[44px] leading-[1.05] font-bold text-ink sm:text-[60px]">{s.title}</h1>
         <p className="max-w-[760px] text-lg leading-normal text-body sm:text-[22px]">{s.summary}</p>
       </header>
@@ -56,19 +40,19 @@ export default function SollarProject() {
 
       <section className="flex flex-wrap gap-10">
         <div className="flex flex-[1_1_400px] flex-col gap-3.5">
-          <Eyebrow>01 · O problema</Eyebrow>
+          <Eyebrow>01 · {s.headings.problem}</Eyebrow>
           <p className="text-[17px] leading-[1.7] text-body">{s.problem}</p>
         </div>
         <div className="flex flex-[1_1_400px] flex-col gap-3.5">
-          <Eyebrow>02 · A solução</Eyebrow>
+          <Eyebrow>02 · {s.headings.solution}</Eyebrow>
           <p className="text-[17px] leading-[1.7] text-body">{s.solution}</p>
         </div>
       </section>
 
       <section className="flex flex-col gap-6">
         <div>
-          <Eyebrow>03 · Arquitetura</Eyebrow>
-          <H2>Do navegador ao banco de dados</H2>
+          <Eyebrow>03 · {s.headings.architecture.eyebrow}</Eyebrow>
+          <H2>{s.headings.architecture.title}</H2>
         </div>
         <div className="flex flex-col gap-5 rounded-[18px] border border-border bg-[#071433] p-5 sm:p-7">
           <ol className="flex flex-col items-stretch gap-3 md:flex-row">
@@ -97,8 +81,8 @@ export default function SollarProject() {
 
       <section className="flex flex-col gap-6">
         <div>
-          <Eyebrow>04 · Decisões técnicas</Eyebrow>
-          <H2>Por que fiz assim</H2>
+          <Eyebrow>04 · {s.headings.decisions.eyebrow}</Eyebrow>
+          <H2>{s.headings.decisions.title}</H2>
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           {s.decisions.map((d) => (
@@ -111,7 +95,7 @@ export default function SollarProject() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <Eyebrow>05 · Resultado</Eyebrow>
+        <Eyebrow>05 · {s.headings.result}</Eyebrow>
         <p className="rounded-[18px] border border-cta-border bg-cta p-6 font-display text-[22px] leading-snug text-white sm:p-8 sm:text-[26px]">
           {s.result}
         </p>
@@ -127,7 +111,7 @@ export default function SollarProject() {
         href={s.next.href}
         className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 hover:text-ink"
       >
-        <span className="text-sm text-muted">Próximo projeto</span>
+        <span className="text-sm text-muted">{ui.projects.next}</span>
         <span className="font-display text-[26px] text-ink">{s.next.label} →</span>
       </Link>
     </article>

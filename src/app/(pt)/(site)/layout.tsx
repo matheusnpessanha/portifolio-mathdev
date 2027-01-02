@@ -7,9 +7,9 @@ import { Header } from "@/components/layout/header";
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <Header />
+      <Header lang="pt" />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <Footer lang="pt" />
     </>
   );
 }
