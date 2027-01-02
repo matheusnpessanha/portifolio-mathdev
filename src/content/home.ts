@@ -12,6 +12,19 @@ export type Project = {
   link?: { href: string; label: string };
 };
 
+export const featuredProject = {
+  name: "Sollar Gestão",
+  badges: [
+    { label: "Em produção", variant: "ok" as const },
+    { label: "Projeto principal", variant: "neutral" as const },
+  ],
+  description:
+    "Plataforma de gestão condominial usada por um grupo responsável por 17 condomínios: inspeções, ocorrências com histórico, pendências automáticas e usuários com permissões.",
+  role: "Meu papel: todo o back-end, parte do front-end, deploy blue/green e infraestrutura na AWS como código.",
+  tags: ["Python", "Django", "Next.js", "PostgreSQL", "AWS", "Docker", "OpenTofu"],
+  caseStudyHref: "/projetos/sollar",
+};
+
 export const projects: Project[] = [
   {
     name: "CleaningOps",

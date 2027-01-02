@@ -51,7 +51,7 @@ export function Hero() {
           <div>
             <span className="text-accent">$</span> now
           </div>
-          <div className="text-text">CleaningOps</div>
+          <div className="text-text">Sollar Gestão + CleaningOps</div>
         </div>
       </div>
     </Section>
