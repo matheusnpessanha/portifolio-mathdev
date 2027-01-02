@@ -5,6 +5,14 @@ type Link = string | null;
 export const site = {
   name: "Matheus Pessanha",
   domain: "mathpessa.dev",
+  // Endereço público do site. Trocar por "https://mathpessa.dev" quando o domínio for comprado.
+  url: "https://portifolio-mathdev.vercel.app",
+  // O que aparece no Google e ao compartilhar o link.
+  seo: {
+    title: "Matheus Pessanha | Desenvolvedor Full-Stack Python e TypeScript",
+    description:
+      "Desenvolvedor full-stack em Recife. Construo APIs, sistemas web e automações com Python, TypeScript e AWS. Disponível para vagas e projetos freelance.",
+  },
   role: "Desenvolvedor full-stack",
   description:
     "Desenvolvedor full-stack. Construo sistemas de ponta a ponta: API, banco de dados, front-end e a infraestrutura que mantém tudo no ar.",
