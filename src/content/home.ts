@@ -60,9 +60,9 @@ export const experiments = [
 ];
 
 export const stack = [
-  { group: "Back-end", items: ["Python", "Django", "NestJS", "Node.js"] },
-  { group: "Front-end", items: ["TypeScript", "Next.js", "React"] },
-  { group: "Dados", items: ["PostgreSQL", "Prisma", "Supabase"] },
+  { group: "Back-end", items: ["Python", "Django", "FastAPI", "NestJS", "Node.js"] },
+  { group: "Front-end", items: ["TypeScript", "Next.js", "React", "Tailwind CSS"] },
+  { group: "Dados", items: ["PostgreSQL", "MySQL", "MongoDB", "Prisma", "Supabase"] },
   { group: "Infra e DevOps", items: ["AWS", "Docker", "Traefik", "OpenTofu"] },
 ];
 
@@ -71,12 +71,11 @@ export const experience = [
     period: "jun 2024 — atual",
     title: "Desenvolvedor full-stack · Autônomo",
     description:
-      "Projetos freelance em Recife: APIs, sistemas web e automações com Python e TypeScript, do banco de dados à infraestrutura na AWS.",
-  },
-  {
-    period: "desde jul 2025",
-    title: "Desenvolvedor back-end · CleaningOps",
-    description: "Projeto próprio em parceria. Arquitetura da API, autenticação e controle de acesso.",
+      "Sistemas web sob demanda e produtos próprios (SaaS), do levantamento de requisitos ao deploy e à manutenção.",
+    highlights: [
+      "Plataforma de gestão condominial em produção: todo o backend, parte do frontend, infraestrutura na AWS e deploy blue/green.",
+      "SaaS próprios em desenvolvimento: CleaningOps (desde jul 2025) e Cofri$.",
+    ],
   },
   {
     period: "jun 2022 — mar 2023",

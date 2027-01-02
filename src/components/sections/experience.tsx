@@ -2,7 +2,7 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { education, experience } from "@/content/home";
 
-type Item = { period: string; title: string; description?: string; place?: string };
+type Item = { period: string; title: string; description?: string; place?: string; highlights?: string[] };
 
 function Timeline({ items }: { items: Item[] }) {
   return (
@@ -12,6 +12,13 @@ function Timeline({ items }: { items: Item[] }) {
           <p className="font-mono text-[13px] text-accent">{i.period}</p>
           <h3 className="mt-1.5 mb-1 text-[19px] font-semibold text-ink">{i.title}</h3>
           <p className="text-[15px] leading-relaxed text-body">{i.description ?? i.place}</p>
+          {i.highlights && (
+            <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-relaxed text-body marker:text-accent">
+              {i.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ol>
