@@ -1,6 +1,7 @@
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { education, experience } from "@/content/home";
+import type { Locale } from "@/config/i18n";
+import { content } from "@/content";
 
 type Item = { period: string; title: string; description?: string; place?: string; highlights?: string[] };
 
@@ -25,16 +26,17 @@ function Timeline({ items }: { items: Item[] }) {
   );
 }
 
-export function Experience() {
+export function Experience({ lang }: { lang: Locale }) {
+  const { ui, home } = content[lang];
   return (
-    <Section id="experiencia" className="flex flex-wrap gap-12">
+    <Section id={ui.ids.experience} className="flex flex-wrap gap-12">
       <div className="flex flex-[1_1_480px] flex-col gap-7">
-        <SectionHeading index="04" eyebrow="Experiência" title="Trajetória" />
-        <Timeline items={experience} />
+        <SectionHeading index="04" {...ui.sections.experience} />
+        <Timeline items={home.experience} />
       </div>
       <div className="flex flex-[1_1_380px] flex-col gap-7">
-        <SectionHeading eyebrow="Formação" title="Estudos" />
-        <Timeline items={education} />
+        <SectionHeading {...ui.sections.education} />
+        <Timeline items={home.education} />
       </div>
     </Section>
   );

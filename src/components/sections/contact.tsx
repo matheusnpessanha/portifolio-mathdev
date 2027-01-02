@@ -1,5 +1,7 @@
 import { Section } from "@/components/ui/section";
+import type { Locale } from "@/config/i18n";
 import { site } from "@/config/site";
+import { content } from "@/content";
 
 const socials = [
   { label: "LinkedIn", href: site.links.linkedin },
@@ -7,16 +9,17 @@ const socials = [
   { label: "Instagram", href: site.links.instagram },
 ].flatMap((s) => (s.href ? [{ label: s.label, href: s.href }] : []));
 
-export function Contact() {
+export function Contact({ lang }: { lang: Locale }) {
+  const { ui } = content[lang];
   return (
-    <Section id="contato" className="!pb-24">
+    <Section id={ui.ids.contact} className="!pb-24">
       <div className="flex flex-col items-center gap-5 rounded-2xl border border-cta-border bg-cta px-6 py-14 text-center sm:px-12">
-        <p className="font-mono text-[13px] tracking-[0.08em] text-accent-soft uppercase">05 · Contato</p>
+        <p className="font-mono text-[13px] tracking-[0.08em] text-accent-soft uppercase">05 · {ui.contact.eyebrow}</p>
         <h2 className="font-display text-3xl leading-tight font-semibold text-white sm:text-[44px]">
-          Vamos construir algo juntos?
+          {ui.contact.title}
         </h2>
         <p className="max-w-[560px] text-[17px] leading-relaxed text-[#d3dcf0]">
-          Vagas, projetos freelance ou uma ideia de produto: me chame e eu respondo em até um dia útil.
+          {ui.contact.text}
         </p>
         <div className="mt-2 flex flex-wrap justify-center gap-3">
           <a

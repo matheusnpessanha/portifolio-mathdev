@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { site } from "@/config/site";
-import "./globals.css";
+import { htmlLang, type Locale } from "@/config/i18n";
+import "@/app/globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,28 +23,11 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: site.seo.title,
-    template: `%s · ${site.name}`,
-  },
-  description: site.seo.description,
-  // A imagem vem de opengraph-image.jpg, nesta mesma pasta.
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    siteName: site.name,
-    title: site.seo.title,
-    description: site.seo.description,
-  },
-  twitter: { card: "summary_large_image" },
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// <html> e fontes, usados pelo layout de cada idioma.
+export function Document({ lang, children }: { lang: Locale; children: ReactNode }) {
   return (
     <html
-      lang="pt-BR"
+      lang={htmlLang[lang]}
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
