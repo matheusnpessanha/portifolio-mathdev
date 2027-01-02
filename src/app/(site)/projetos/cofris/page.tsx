@@ -98,11 +98,19 @@ export default function CofrisPage() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <Eyebrow>05 · Próximo passo</Eyebrow>
+      <section className="flex flex-col gap-6">
+        <Eyebrow>05 · Próximo passo, planejado</Eyebrow>
         <p className="rounded-[18px] border border-cta-border bg-cta p-6 font-display text-[22px] leading-snug text-white sm:p-8 sm:text-[26px]">
-          {c.next}
+          {c.next.summary}
         </p>
+        <div className="grid gap-5 md:grid-cols-3">
+          {c.next.decisions.map((d) => (
+            <div key={d.title} className="flex flex-col gap-2.5 rounded-[14px] border border-border bg-surface p-6">
+              <h3 className="text-lg font-semibold text-ink">{d.title}</h3>
+              <p className="text-[15px] leading-relaxed text-body">{d.text}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <div className="flex flex-wrap gap-2">

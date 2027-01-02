@@ -27,6 +27,24 @@ export const cofris = {
     { title: "Supabase", text: "Banco de dados relacional, em PostgreSQL." },
     { title: "Prototipado com IA", text: "Usei IA para chegar rápido a uma primeira versão que dá para abrir e testar." },
   ],
-  next: "Em andamento: uma assistente com IA que vai analisar os gastos, mostrar como foi o período e apontar onde dá para economizar.",
+  // Ainda não existe no app: manter no futuro até ele avisar que está pronto.
+  next: {
+    summary:
+      "Uma assistente com IA: a pessoa escreve “gastei 45 reais no mercado hoje no cartão Nubank” e o app prepara o lançamento. Ela também vai analisar os gastos e apontar onde dá para economizar.",
+    decisions: [
+      {
+        title: "Resposta estruturada",
+        text: "Uma Edge Function no Supabase vai enviar o texto à API do Claude e receber um JSON com valor, descrição, cartão e categoria. Cartão e categoria são comparados com os que a pessoa já cadastrou.",
+      },
+      {
+        title: "Nada é salvo sem confirmação",
+        text: "A IA só preenche uma prévia editável. Quem confirma ou corrige é a pessoa. Se faltar o valor ou a descrição, a assistente pergunta no próprio chat.",
+      },
+      {
+        title: "Custo sob controle",
+        text: "Cada mensagem gera custo de API, por isso a assistente fará parte do plano pago.",
+      },
+    ],
+  },
   tags: ["React", "TypeScript", "Supabase", "Prototipado com IA"],
 };
