@@ -1,14 +1,41 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { ArrowIcon } from "@/components/ui/icons";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Tag } from "@/components/ui/tag";
-import { projects } from "@/content/home";
+import { featuredProject as f, projects } from "@/content/home";
 
 export function Projects() {
   return (
     <Section id="projetos" className="flex flex-col gap-8">
       <SectionHeading index="01" eyebrow="Projetos" title="O que eu construí" />
+
+      <Card className="flex flex-wrap gap-x-14 gap-y-6 p-6 sm:p-10">
+        <div className="flex flex-[1_1_440px] flex-col gap-[18px]">
+          <div className="flex flex-wrap gap-2">
+            {f.badges.map((b) => (
+              <Badge key={b.label} variant={b.variant}>
+                {b.label}
+              </Badge>
+            ))}
+          </div>
+          <h3 className="font-display text-[32px] text-ink">{f.name}</h3>
+          <p className="text-base leading-relaxed text-body">{f.description}</p>
+        </div>
+        <div className="flex flex-[1_1_340px] flex-col justify-end gap-[18px]">
+          <p className="text-[15px] leading-relaxed text-muted">{f.role}</p>
+          <div className="flex flex-wrap gap-2">
+            {f.tags.map((t) => (
+              <Tag key={t}>{t}</Tag>
+            ))}
+          </div>
+          <Link href={f.caseStudyHref} className="inline-flex items-center gap-2 self-start font-semibold">
+            Ler estudo de caso <ArrowIcon />
+          </Link>
+        </div>
+      </Card>
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6">
         {projects.map((p) => (
