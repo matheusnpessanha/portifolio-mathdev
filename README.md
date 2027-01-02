@@ -23,11 +23,15 @@ npm run build
 - `public/` — currículo em PDF do botão "Baixar currículo".
 - `src/assets/` — foto usada no início.
 - `src/app/opengraph-image.jpg` — imagem que aparece ao compartilhar o link (texto alternativo no `.alt.txt`).
-- `src/app/page.tsx` — página inicial (monta as seções).
+- `src/app/(site)/page.tsx` — página inicial (monta as seções). `(site)` só agrupa as páginas com o header e o footer escuros; não aparece na URL.
+- `src/app/servicos/page.tsx` — página de serviços, em tema claro (`/servicos`).
+- `src/content/services.ts` — textos da página de serviços: lista de serviços, etapas e preço.
+- `src/components/services/` — peças usadas só na página de serviços.
 
 ## Roteiro
 
 - [x] Etapa 2 — base do projeto, fontes e cores
 - [x] Etapa 3 — seções da página inicial (projetos, Lab, stack, trajetória, contato)
 - [x] Etapa 5 — SEO e imagem de compartilhamento
+- [x] Página de serviços (falta definir preço e WhatsApp: `whatsapp` em `src/config/site.ts`)
 - [ ] Domínio próprio (ao comprar, trocar `url` em `src/config/site.ts`)

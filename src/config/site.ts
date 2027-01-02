@@ -19,14 +19,17 @@ export const site = {
   location: "Recife, PE",
   year: 2027, // fixo: o site é estático; atualize ao virar o ano
   email: "contato.mathpessadev@gmail.com",
+  // Número público de trabalho, só dígitos com país e DDD (ex.: "5581900000000").
+  // Enquanto for null, a página de serviços usa o e-mail no lugar do WhatsApp.
+  whatsapp: null as string | null,
   links: {
     linkedin: "https://www.linkedin.com/in/matheus-nascimento-pessanha" as Link,
     github: "https://github.com/matheusnpessanha" as Link,
     instagram: "https://www.instagram.com/mathpessa.dev/" as Link,
     resume: "/curriculo-matheus-pessanha.pdf" as Link, // arquivo em /public
   },
-  // Destino do botão "Para o seu negócio". Trocar por "/servicos" quando a página existir.
-  businessHref: "/#contato",
+  // Destino do botão "Para o seu negócio".
+  businessHref: "/servicos",
   nav: [
     { href: "/#projetos", label: "Projetos" },
     { href: "/#lab", label: "Lab" },
