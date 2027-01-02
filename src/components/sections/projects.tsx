@@ -51,10 +51,19 @@ export function Projects() {
                 <Tag key={t}>{t}</Tag>
               ))}
             </div>
-            {p.link && (
-              <a href={p.link.href} className="text-[15px] font-semibold">
-                {p.link.label} →
-              </a>
+            {(p.page || p.link) && (
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold">
+                {p.page && (
+                  <Link href={p.page} aria-label={`Ver projeto ${p.name}`}>
+                    Ver projeto →
+                  </Link>
+                )}
+                {p.link && (
+                  <a href={p.link.href} target="_blank" rel="noopener noreferrer">
+                    {p.link.label} ↗
+                  </a>
+                )}
+              </div>
             )}
           </Card>
         ))}
