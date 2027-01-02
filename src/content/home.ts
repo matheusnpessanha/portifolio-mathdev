@@ -1,6 +1,8 @@
+import { cofris } from "./cofris";
+
 // Conteúdo da página inicial. Ficar separado dos componentes facilita
 // a versão em inglês depois (fase 2, next-intl).
-// Projeto sem endereço fica sem `link`: o card aparece, sem o "Ver projeto".
+// Projeto sem endereço fica sem `page` e sem `link`: o card aparece, sem botões.
 
 export type Status = "ok" | "wip";
 
@@ -10,7 +12,8 @@ export type Project = {
   kind?: string; // ex.: "SaaS", aparece ao lado do status
   description: string;
   tags: string[];
-  link?: { href: string; label: string };
+  page?: string; // página do projeto neste site
+  link?: { href: string; label: string }; // endereço externo, abre em outra aba
 };
 
 export const featuredProject = {
@@ -42,6 +45,8 @@ export const projects: Project[] = [
     description:
       "App de finanças pessoais que nasceu da minha própria planilha. Destaque: importação flexível de planilhas, porque cada pessoa organiza os gastos de um jeito.",
     tags: ["React", "Supabase", "Prototipado com IA"],
+    page: "/projetos/cofris",
+    link: { href: cofris.appUrl, label: "Abrir o app" },
   },
   {
     name: "Automação para pesquisa",
