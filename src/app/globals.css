@@ -41,6 +41,20 @@
   --color-wip-bg: #33260a;
   --color-wip-border: #5e4714;
 
+  /* Tema claro da página /servicos: bg-day, text-day-ink, text-day-muted... */
+  --color-day: #f5f8fc;
+  --color-day-surface: #ffffff;
+  --color-day-line: #dde5f1;
+  --color-day-border: #b8c6e0;
+  --color-day-ink: #061a4d;
+  --color-day-text: #2a3550;
+  --color-day-muted: #4a5670;
+  --color-day-accent: #0e7c8e;
+  --color-day-chip: #e4f6f9;
+  --color-day-wait: #8a5a00;
+  --color-cta-hover: #0b3aa8;
+  --color-cta-text: #d3dcf0;
+
   /* Fontes (variáveis criadas pelo next/font em layout.tsx) */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, sans-serif;
