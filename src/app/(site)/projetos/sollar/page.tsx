@@ -5,7 +5,7 @@ import { site } from "@/config/site";
 import { sollar as s } from "@/content/sollar";
 
 export const metadata: Metadata = {
-  title: "Estudo de caso: Sollar Gestão",
+  title: "Projeto Sollar Gestão",
   description: s.summary,
   alternates: { canonical: "/projetos/sollar" },
   // Definir openGraph aqui substitui o do layout, por isso a imagem é repetida.
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     type: "article",
     locale: "pt_BR",
     siteName: site.name,
-    title: "Estudo de caso: Sollar Gestão",
+    title: "Projeto Sollar Gestão",
     description: s.summary,
     images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
   },
@@ -29,7 +29,7 @@ function H2({ children }: { children: string }) {
   return <h2 className="mt-2 font-display text-[28px] leading-tight font-semibold text-ink sm:text-[32px]">{children}</h2>;
 }
 
-export default function SollarCaseStudy() {
+export default function SollarProject() {
   return (
     <article className="mx-auto flex w-full max-w-[1040px] flex-col gap-14 px-5 pt-10 pb-24 sm:px-8 sm:pt-12">
       <Link href="/#projetos" className="inline-flex items-center gap-2 self-start text-[15px] text-body hover:text-ink">
@@ -40,7 +40,7 @@ export default function SollarCaseStudy() {
       </Link>
 
       <header className="-mt-4 flex flex-col gap-5">
-        <Eyebrow>Estudo de caso</Eyebrow>
+        <Eyebrow>Projeto</Eyebrow>
         <h1 className="font-display text-[44px] leading-[1.05] font-bold text-ink sm:text-[60px]">{s.title}</h1>
         <p className="max-w-[760px] text-lg leading-normal text-body sm:text-[22px]">{s.summary}</p>
       </header>

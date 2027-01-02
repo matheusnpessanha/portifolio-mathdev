@@ -1,4 +1,4 @@
-// Estudo de caso do Sollar, por enquanto sem imagens. Não cite IP,
+// Página do projeto Sollar, por enquanto sem imagens. Não cite IP,
 // domínios internos nem nomes de repositório.
 
 export const sollar = {
@@ -44,5 +44,5 @@ export const sollar = {
   ],
   result: "17 condomínios gerenciados em uma única plataforma.",
   tags: ["Python", "Django", "SimpleJWT", "Next.js", "PostgreSQL", "Docker", "Traefik", "AWS", "OpenTofu"],
-  next: { label: "CleaningOps", href: "/#projetos" }, // trocar quando existir o estudo de caso do CleaningOps
+  next: { label: "CleaningOps", href: "/#projetos" }, // trocar quando existir a página do CleaningOps
 };
