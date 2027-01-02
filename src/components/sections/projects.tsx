@@ -31,8 +31,8 @@ export function Projects() {
               <Tag key={t}>{t}</Tag>
             ))}
           </div>
-          <Link href={f.caseStudyHref} className="inline-flex items-center gap-2 self-start font-semibold">
-            Ler estudo de caso <ArrowIcon />
+          <Link href={f.href} className="inline-flex items-center gap-2 self-start font-semibold">
+            Ver projeto <ArrowIcon />
           </Link>
         </div>
       </Card>
@@ -40,7 +40,10 @@ export function Projects() {
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-6">
         {projects.map((p) => (
           <Card key={p.name} className="flex flex-col gap-3.5 p-7">
-            <Badge variant={p.status.variant}>{p.status.label}</Badge>
+            <div className="flex flex-wrap gap-2">
+              <Badge variant={p.status.variant}>{p.status.label}</Badge>
+              {p.kind && <Badge>{p.kind}</Badge>}
+            </div>
             <h3 className="font-display text-2xl text-ink">{p.name}</h3>
             <p className="text-[15px] leading-relaxed text-body">{p.description}</p>
             <div className="mt-auto flex flex-wrap gap-2">

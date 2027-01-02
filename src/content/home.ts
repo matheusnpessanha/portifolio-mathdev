@@ -7,6 +7,7 @@ export type Status = "ok" | "wip";
 export type Project = {
   name: string;
   status: { label: string; variant: Status };
+  kind?: string; // ex.: "SaaS", aparece ao lado do status
   description: string;
   tags: string[];
   link?: { href: string; label: string };
@@ -22,13 +23,14 @@ export const featuredProject = {
     "Plataforma de gestão condominial usada por um grupo responsável por 17 condomínios: inspeções, ocorrências com histórico, pendências automáticas e usuários com permissões.",
   role: "Meu papel: todo o back-end, parte do front-end, deploy blue/green e infraestrutura na AWS como código.",
   tags: ["Python", "Django", "Next.js", "PostgreSQL", "AWS", "Docker", "OpenTofu"],
-  caseStudyHref: "/projetos/sollar",
+  href: "/projetos/sollar",
 };
 
 export const projects: Project[] = [
   {
     name: "CleaningOps",
     status: { label: "Em desenvolvimento", variant: "wip" },
+    kind: "SaaS",
     description:
       "SaaS de gestão de limpeza para anfitriões de Airbnb organizarem equipes e serviços. Monorepo com autenticação JWT (access + refresh) e controle de acesso por papel.",
     tags: ["NestJS", "Prisma", "PostgreSQL", "Docker"],
@@ -36,6 +38,7 @@ export const projects: Project[] = [
   {
     name: "Cofri$",
     status: { label: "Em desenvolvimento", variant: "wip" },
+    kind: "SaaS",
     description:
       "App de finanças pessoais que nasceu da minha própria planilha. Destaque: importação flexível de planilhas, porque cada pessoa organiza os gastos de um jeito.",
     tags: ["React", "Supabase", "Prototipado com IA"],
