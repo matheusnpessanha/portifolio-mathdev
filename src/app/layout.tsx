@@ -26,11 +26,21 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.role}`,
+    default: site.seo.title,
     template: `%s · ${site.name}`,
   },
-  description: site.description,
+  description: site.seo.description,
+  // A imagem vem de opengraph-image.jpg, nesta mesma pasta.
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: site.name,
+    title: site.seo.title,
+    description: site.seo.description,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

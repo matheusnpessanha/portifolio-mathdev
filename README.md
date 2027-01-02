@@ -22,10 +22,12 @@ npm run build
 - `src/components/sections/` — uma seção por arquivo: hero, projects, lab, stack, experience, contact.
 - `public/` — currículo em PDF do botão "Baixar currículo".
 - `src/assets/` — foto usada no início.
+- `src/app/opengraph-image.jpg` — imagem que aparece ao compartilhar o link (texto alternativo no `.alt.txt`).
 - `src/app/page.tsx` — página inicial (monta as seções).
 
 ## Roteiro
 
 - [x] Etapa 2 — base do projeto, fontes e cores
 - [x] Etapa 3 — seções da página inicial (projetos, Lab, stack, trajetória, contato)
-- [ ] Etapa 5 — domínio, SEO e imagem de compartilhamento
+- [x] Etapa 5 — SEO e imagem de compartilhamento
+- [ ] Domínio próprio (ao comprar, trocar `url` em `src/config/site.ts`)
