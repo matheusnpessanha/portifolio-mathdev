@@ -74,7 +74,7 @@ export const experience = [
       "Projetos freelance em Recife: APIs, sistemas web e automações com Python e TypeScript, do banco de dados à infraestrutura na AWS.",
   },
   {
-    period: "Em andamento",
+    period: "desde jul 2025",
     title: "Desenvolvedor back-end · CleaningOps",
     description: "Projeto próprio em parceria. Arquitetura da API, autenticação e controle de acesso.",
   },
