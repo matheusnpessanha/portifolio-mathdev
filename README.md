@@ -18,8 +18,10 @@ npm run build
 - `src/config/site.ts` — nome, e-mail, links (LinkedIn, GitHub, Instagram, currículo) e menu.
 - `src/components/ui/` — peças reutilizáveis: `Container`, `Badge`, `Tag`, `ButtonLink`, `SectionHeading`.
 - `src/components/layout/` — `Header` e `Footer`.
-- `src/content/home.ts` — textos dos projetos, Lab, stack e trajetória (o que está entre [COLCHETES] falta preencher).
+- `src/content/home.ts` — textos dos projetos, Lab, stack e trajetória (projeto sem `link` aparece sem o botão).
 - `src/components/sections/` — uma seção por arquivo: hero, projects, lab, stack, experience, contact.
+- `public/` — currículo em PDF do botão "Baixar currículo".
+- `src/assets/` — foto usada no início.
 - `src/app/page.tsx` — página inicial (monta as seções).
 
 ## Roteiro

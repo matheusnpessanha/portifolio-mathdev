@@ -20,7 +20,7 @@ export function Header() {
           <span className="hidden font-mono text-[13px] text-muted sm:inline">
             PT · <span className="text-faint">EN</span>
           </span>
-          <ButtonLink href="/servicos" size="sm">
+          <ButtonLink href={site.businessHref} size="sm">
             Para o seu negócio
           </ButtonLink>
         </nav>
