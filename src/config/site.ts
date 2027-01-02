@@ -19,9 +19,9 @@ export const site = {
   location: "Recife, PE",
   year: 2027, // fixo: o site é estático; atualize ao virar o ano
   email: "contato.mathpessadev@gmail.com",
-  // Número público de trabalho, só dígitos com país e DDD (ex.: "5581900000000").
-  // Enquanto for null, a página de serviços usa o e-mail no lugar do WhatsApp.
-  whatsapp: null as string | null,
+  // WhatsApp da página de serviços, só dígitos com país e DDD. Para trocar de número, mude só aqui.
+  // Se for null, os botões voltam a abrir o e-mail.
+  whatsapp: "5581998043833" as string | null,
   links: {
     linkedin: "https://www.linkedin.com/in/matheus-nascimento-pessanha" as Link,
     github: "https://github.com/matheusnpessanha" as Link,

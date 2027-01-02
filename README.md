@@ -33,5 +33,5 @@ npm run build
 - [x] Etapa 2 — base do projeto, fontes e cores
 - [x] Etapa 3 — seções da página inicial (projetos, Lab, stack, trajetória, contato)
 - [x] Etapa 5 — SEO e imagem de compartilhamento
-- [x] Página de serviços (falta definir preço e WhatsApp: `whatsapp` em `src/config/site.ts`)
+- [x] Página de serviços (faltam os valores; para trocar o WhatsApp: `whatsapp` em `src/config/site.ts`)
 - [ ] Domínio próprio (ao comprar, trocar `url` em `src/config/site.ts`)

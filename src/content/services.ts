@@ -79,11 +79,22 @@ export const steps = [
   },
 ];
 
-// Preço ainda não definido. Não prometer mensalidade nem isenção de entrada antes disso.
+// Valores ainda não definidos. A forma de cobrança já está: mensalidade sem taxa de
+// implantação, com entrada só em site profissional e sistema sob medida.
 export const pricing = {
   title: "Um valor para o tamanho do seu negócio.",
   description:
     "O preço depende do que você precisa. Depois da primeira conversa, você recebe uma proposta com o que será feito e quanto custa, antes de decidir.",
+  models: [
+    {
+      services: "Agenda, clientes e vendas, automações e catálogo",
+      terms: "Só mensalidade, sem taxa de implantação.",
+    },
+    {
+      services: "Site profissional e sistema sob medida",
+      terms: "Uma entrada para começar, combinada na proposta.",
+    },
+  ],
   label: "Seu projeto",
   value: "Sob consulta",
   items: [

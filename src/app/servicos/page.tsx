@@ -139,6 +139,14 @@ export default function ServicesPage() {
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-3.5">
             <ServicesHeading eyebrow="Preços" title={pricing.title} />
             <p className="text-[17px] leading-relaxed text-day-muted">{pricing.description}</p>
+            <dl className="mt-2 flex flex-col gap-4">
+              {pricing.models.map((m) => (
+                <div key={m.services} className="border-l-2 border-day-accent pl-4">
+                  <dt className="font-semibold text-day-ink">{m.services}</dt>
+                  <dd className="text-day-muted">{m.terms}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4 rounded-2xl border-2 border-cta bg-day-surface p-7 sm:p-9">
             <p className="text-[15px] font-semibold text-day-accent">{pricing.label}</p>
@@ -163,7 +171,12 @@ export default function ServicesPage() {
               Me conte como funciona o seu dia a dia. A primeira conversa é gratuita.
             </p>
             <ContactLink variant="accent" />
-            {!site.whatsapp && <p className="max-w-full break-words text-cta-text">{site.email}</p>}
+            <p className="max-w-full break-words text-cta-text">
+              {site.whatsapp && "ou "}
+              <a href={`mailto:${site.email}`} className="text-white underline hover:text-accent-soft">
+                {site.email}
+              </a>
+            </p>
             <p className="text-sm text-cta-text">
               {site.name} · {site.location} · atendo todo o Brasil
             </p>
