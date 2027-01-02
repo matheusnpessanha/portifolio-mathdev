@@ -139,26 +139,30 @@ export default function ServicesPage() {
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-3.5">
             <ServicesHeading eyebrow="Preços" title={pricing.title} />
             <p className="text-[17px] leading-relaxed text-day-muted">{pricing.description}</p>
-            <dl className="mt-2 flex flex-col gap-4">
-              {pricing.models.map((m) => (
-                <div key={m.services} className="border-l-2 border-day-accent pl-4">
-                  <dt className="font-semibold text-day-ink">{m.services}</dt>
-                  <dd className="text-day-muted">{m.terms}</dd>
+            <h3 className="mt-4 text-[19px] font-semibold text-day-ink">{pricing.payment.title}</h3>
+            <ol className="flex flex-col gap-3">
+              {pricing.payment.parts.map((p) => (
+                <li key={p.when} className="flex items-baseline gap-4 border-l-2 border-day-accent pl-4">
+                  <span className="font-display text-2xl font-bold text-day-accent">{p.share}</span>
+                  <span className="text-day-muted">{p.when}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="min-w-0 flex-[1_1_360px] rounded-2xl border-2 border-cta bg-day-surface p-6 sm:p-9">
+            <h3 className="text-[15px] font-semibold text-day-accent">{pricing.label}</h3>
+            <dl className="mt-2 divide-y divide-day-line">
+              {pricing.items.map((item) => (
+                <div key={item.service} className="flex items-center justify-between gap-4 py-3.5 last:pb-0">
+                  <dt className="font-semibold text-day-ink">{item.service}</dt>
+                  <dd className="flex shrink-0 flex-col items-end">
+                    {item.prefix && <span className="text-sm text-day-muted">{item.prefix}</span>}
+                    <span className="font-display text-2xl leading-tight font-bold text-day-ink">{item.price}</span>
+                    {item.suffix && <span className="text-sm text-day-muted">{item.suffix}</span>}
+                  </dd>
                 </div>
               ))}
             </dl>
-          </div>
-          <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-4 rounded-2xl border-2 border-cta bg-day-surface p-7 sm:p-9">
-            <p className="text-[15px] font-semibold text-day-accent">{pricing.label}</p>
-            <p className="font-display text-4xl font-bold text-day-ink sm:text-[44px]">{pricing.value}</p>
-            <ul className="flex flex-col gap-2.5">
-              {pricing.items.map((item) => (
-                <li key={item}>
-                  <span aria-hidden>✓ </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
         </Section>
 

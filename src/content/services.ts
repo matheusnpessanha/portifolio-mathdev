@@ -79,30 +79,30 @@ export const steps = [
   },
 ];
 
-// Valores ainda não definidos. A forma de cobrança já está: mensalidade sem taxa de
-// implantação, com entrada só em site profissional e sistema sob medida.
+// Valores e forma de pagamento definidos pelo Matheus em 02/01/2027.
+type Price = { service: string; price: string; prefix?: string; suffix?: string };
+
 export const pricing = {
-  title: "Um valor para o tamanho do seu negócio.",
+  title: "Mensalidade a partir de R$ 97.",
   description:
-    "O preço depende do que você precisa. Depois da primeira conversa, você recebe uma proposta com o que será feito e quanto custa, antes de decidir.",
-  models: [
-    {
-      services: "Agenda, clientes e vendas, automações e catálogo",
-      terms: "Só mensalidade, sem taxa de implantação.",
-    },
-    {
-      services: "Site profissional e sistema sob medida",
-      terms: "Uma entrada para começar, combinada na proposta.",
-    },
-  ],
-  label: "Seu projeto",
-  value: "Sob consulta",
+    "Agenda, catálogo e clientes e vendas têm só mensalidade, sem taxa de implantação. Os outros serviços são por projeto, com o valor combinado antes de começar.",
+  label: "Quanto custa",
   items: [
-    "Primeira conversa gratuita",
-    "Solução feita para o seu negócio",
-    "Acesso pelo celular e computador",
-    "Valor combinado antes de começar",
-  ],
+    { service: "Agenda online", price: "R$ 97", suffix: "por mês" },
+    { service: "Cardápio ou catálogo", price: "R$ 97", suffix: "por mês" },
+    { service: "Clientes e vendas", price: "R$ 127", suffix: "por mês" },
+    { service: "Site profissional", price: "R$ 1.200", prefix: "a partir de" },
+    { service: "Automações", price: "Orçamento", suffix: "por projeto" },
+    { service: "Sistema sob medida", price: "Orçamento", suffix: "por projeto" },
+  ] as Price[],
+  payment: {
+    title: "Site e sistema sob medida: pague em três partes",
+    parts: [
+      { share: "30%", when: "de entrada, para começar" },
+      { share: "30%", when: "na entrega da primeira versão" },
+      { share: "40%", when: "na entrega do projeto completo" },
+    ],
+  },
 };
 
 // Exemplo ilustrativo no topo da página, não são clientes reais.
